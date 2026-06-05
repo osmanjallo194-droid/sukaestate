@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SuKa Real Estate – World-class platform for buying, selling, and renting properties across Asia, Africa, America and Europe. List your property today.">
+<meta name="keywords" content="real estate, buy property, sell property, rent apartment, house rental, SuKa, global properties, Africa, Asia, America, Europe">
+<meta property="og:title" content="SuKa Real Estate – Global Property Platform">
+<meta property="og:description" content="Find, list, and transact properties worldwide. Trusted by owners and tenants across 4 continents.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<title>SuKa Real Estate – Global Property Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8CC82;
+    --gold-pale: #F8F0DC;
+    --dark: #0E0E0E;
+    --dark2: #1A1A1A;
+    --dark3: #242424;
+    --mid: #5A5A5A;
+    --light: #F5F3EF;
+    --white: #FDFCFA;
+    --accent: #2C4A3E;
+    --accent2: #4A7C6F;
+    --danger: #C04040;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --radius: 4px;
+    --radius-lg: 12px;
+    --shadow: 0 4px 32px rgba(0,0,0,0.12);
+    --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body { font-family: var(--font-body); background: var(--white); color: var(--dark); overflow-x: hidden; }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; height: auto; display: block; }
+  button { cursor: pointer; font-family: var(--font-body); border: none; background: none; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--dark2); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw; height: 70px;
+    background: rgba(14,14,14,0.95); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    transition: var(--transition);
+  }
+  nav.scrolled { height: 60px; box-shadow: 0 2px 20px rgba(0,0,0,0.4); }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo-mark {
+    width: 36px; height: 36px; background: var(--gold);
+    border-radius: 2px; display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-weight: 600; color: var(--dark); font-size: 18px; letter-spacing: -1px;
+  }
+  .nav-logo-text { font-family: var(--font-display); font-size: 22px; font-weight: 300; color: var(--white); letter-spacing: 2px; }
+  .nav-logo-text span { color: var(--gold); font-weight: 600; }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a { font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.75); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { display: flex; gap: 12px; align-items: center; }
+  .btn-outline-gold {
+    border: 1px solid var(--gold); color: var(--gold); padding: 9px 22px;
+    font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase;
+    border-radius: var(--radius); transition: var(--transition);
+  }
+  .btn-outline-gold:hover { background: var(--gold); color: var(--dark); }
+  .btn-gold {
+    background: var(--gold); color: var(--dark); padding: 9px 22px;
+    font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; font-weight: 500;
+    border-radius: var(--radius); transition: var(--transition);
+  }
+  .btn-gold:hover { background: var(--gold-light); }
+  .nav-lang {
+    border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.7);
+    padding: 7px 12px; border-radius: var(--radius); font-size: 12px;
+    background: transparent; display: flex; align-items: center; gap: 5px; cursor: pointer;
+    transition: var(--transition);
+  }
+  .nav-lang:hover { border-color: var(--gold); color: var(--gold); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 1.5px; background: var(--white); transition: var(--transition); }
+
+  /* ── HERO ── */
+  #hero {
+    height: 100vh; min-height: 700px;
+    background: linear-gradient(135deg, #0a1628 0%, #0E0E0E 40%, #1a2a1a 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; padding-top: 70px;
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.06;
+    background-image: linear-gradient(rgba(201,168,76,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.4) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-orb {
+    position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none;
+  }
+  .hero-orb-1 { width: 500px; height: 500px; background: rgba(201,168,76,0.12); top: -100px; right: -100px; }
+  .hero-orb-2 { width: 400px; height: 400px; background: rgba(44,74,62,0.25); bottom: -100px; left: -50px; }
+  .hero-content { text-align: center; max-width: 900px; padding: 0 24px; position: relative; z-index: 2; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1px solid rgba(201,168,76,0.4); border-radius: 100px;
+    padding: 6px 18px; margin-bottom: 32px;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold);
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 2s ease infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .hero-title {
+    font-family: var(--font-display); font-size: clamp(44px, 7vw, 88px);
+    font-weight: 300; line-height: 1.05; color: var(--white); margin-bottom: 24px;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-subtitle {
+    font-size: clamp(15px, 2vw, 18px); line-height: 1.7; color: rgba(255,255,255,0.6);
+    max-width: 580px; margin: 0 auto 48px; font-weight: 300;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-search-box {
+    background: rgba(255,255,255,0.06); backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 8px;
+    padding: 6px 6px 6px 20px; display: flex; align-items: center; gap: 8px;
+    max-width: 680px; margin: 0 auto 48px;
+    animation: fadeUp 0.8s 0.45s ease both;
+    flex-wrap: wrap;
+  }
+  .hero-search-box select, .hero-search-box input {
+    background: transparent; border: none; outline: none; color: var(--white);
+    font-family: var(--font-body); font-size: 14px; flex: 1; min-width: 120px; padding: 8px 4px;
+  }
+  .hero-search-box select option { background: var(--dark2); color: var(--white); }
+  .hero-search-box input::placeholder { color: rgba(255,255,255,0.4); }
+  .search-divider { width: 1px; height: 24px; background: rgba(255,255,255,0.15); flex-shrink: 0; }
+  .hero-search-btn {
+    background: var(--gold); color: var(--dark); padding: 12px 24px;
+    border-radius: 4px; font-size: 13px; font-weight: 500; letter-spacing: 0.8px;
+    white-space: nowrap; transition: var(--transition);
+  }
+  .hero-search-btn:hover { background: var(--gold-light); }
+  .hero-stats { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.8s 0.6s ease both; }
+  .hero-stat { text-align: center; }
+  .hero-stat-num { font-family: var(--font-display); font-size: 36px; font-weight: 300; color: var(--gold); line-height: 1; }
+  .hero-stat-label { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-top: 4px; }
+  .hero-scroll { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,0.4); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; animation: fadeUp 1s 0.9s ease both; }
+  .scroll-line { width: 1px; height: 40px; background: rgba(255,255,255,0.2); animation: scrollAnim 1.5s ease infinite; }
+  @keyframes scrollAnim { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 5vw; }
+  .section-tag {
+    display: inline-block; font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px; font-weight: 500;
+  }
+  .section-title { font-family: var(--font-display); font-size: clamp(32px, 4vw, 52px); font-weight: 300; line-height: 1.15; margin-bottom: 16px; }
+  .section-sub { font-size: 16px; line-height: 1.75; color: var(--mid); max-width: 520px; }
+
+  /* ── HOW IT WORKS ── */
+  #how { background: var(--light); }
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; margin-top: 64px; }
+  .step-card {
+    background: var(--white); border-radius: var(--radius-lg);
+    padding: 40px 32px; position: relative; overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.06); transition: var(--transition);
+  }
+  .step-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .step-num {
+    font-family: var(--font-display); font-size: 72px; font-weight: 300; color: rgba(201,168,76,0.12);
+    position: absolute; top: 16px; right: 20px; line-height: 1; pointer-events: none;
+  }
+  .step-icon { font-size: 36px; margin-bottom: 20px; }
+  .step-title { font-family: var(--font-display); font-size: 22px; font-weight: 400; margin-bottom: 12px; }
+  .step-desc { font-size: 14px; line-height: 1.75; color: var(--mid); }
+
+  /* ── LISTINGS ── */
+  #listings { background: var(--white); }
+  .filter-bar {
+    display: flex; gap: 10px; margin: 32px 0 48px; flex-wrap: wrap; align-items: center;
+  }
+  .filter-btn {
+    padding: 9px 20px; border-radius: 100px; font-size: 13px; letter-spacing: 0.5px;
+    border: 1px solid rgba(0,0,0,0.12); color: var(--mid); transition: var(--transition);
+    background: transparent;
+  }
+  .filter-btn:hover, .filter-btn.active { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+  .filter-select {
+    padding: 9px 14px; border-radius: var(--radius); border: 1px solid rgba(0,0,0,0.12);
+    font-family: var(--font-body); font-size: 13px; color: var(--mid); background: var(--white); cursor: pointer;
+  }
+  .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; }
+  .property-card {
+    border-radius: var(--radius-lg); overflow: hidden; background: var(--white);
+    border: 1px solid rgba(0,0,0,0.08); transition: var(--transition); cursor: pointer;
+  }
+  .property-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.12); }
+  .prop-img { position: relative; height: 220px; overflow: hidden; }
+  .prop-img-bg {
+    width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;
+    background-size: cover; background-position: center;
+  }
+  .property-card:hover .prop-img-bg { transform: scale(1.04); }
+  .prop-badge {
+    position: absolute; top: 14px; left: 14px;
+    padding: 5px 12px; border-radius: 100px; font-size: 11px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase;
+  }
+  .badge-sell { background: var(--gold); color: var(--dark); }
+  .badge-rent { background: var(--accent); color: white; }
+  .badge-new { background: #2563EB; color: white; }
+  .prop-save {
+    position: absolute; top: 14px; right: 14px;
+    width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.9);
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+    transition: var(--transition); cursor: pointer;
+  }
+  .prop-save:hover { background: var(--white); transform: scale(1.1); }
+  .prop-info { padding: 20px 22px; }
+  .prop-price { font-family: var(--font-display); font-size: 26px; font-weight: 400; color: var(--dark); margin-bottom: 6px; }
+  .prop-price span { font-size: 14px; font-weight: 300; color: var(--mid); }
+  .prop-title { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+  .prop-location { font-size: 13px; color: var(--mid); margin-bottom: 14px; display: flex; align-items: center; gap: 4px; }
+  .prop-features { display: flex; gap: 16px; border-top: 1px solid rgba(0,0,0,0.07); padding-top: 14px; }
+  .prop-feat { font-size: 12px; color: var(--mid); display: flex; align-items: center; gap: 5px; }
+  .prop-feat-icon { font-size: 15px; }
+  .prop-video-tag {
+    position: absolute; bottom: 14px; right: 14px;
+    background: rgba(0,0,0,0.7); color: white; padding: 4px 10px;
+    border-radius: 100px; font-size: 11px; display: flex; align-items: center; gap: 4px;
+  }
+
+  /* ── MAP ── */
+  #map-section { background: var(--dark); color: var(--white); padding: 100px 5vw; }
+  #map-section .section-title { color: var(--white); }
+  #map-section .section-sub { color: rgba(255,255,255,0.5); }
+  .map-container {
+    width: 100%; height: 480px; border-radius: var(--radius-lg); overflow: hidden;
+    margin-top: 48px; position: relative; border: 1px solid rgba(201,168,76,0.2);
+  }
+  #map { width: 100%; height: 100%; }
+  .map-overlay {
+    position: absolute; top: 20px; left: 20px; z-index: 10;
+    background: rgba(14,14,14,0.85); backdrop-filter: blur(10px);
+    border: 1px solid rgba(201,168,76,0.3); border-radius: var(--radius);
+    padding: 16px 20px; min-width: 220px;
+  }
+  .map-overlay h4 { font-family: var(--font-display); font-size: 18px; font-weight: 400; color: var(--white); margin-bottom: 10px; }
+  .map-region { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13px; color: rgba(255,255,255,0.65); }
+  .map-region-dot { width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; display: inline-block; }
+
+  /* ── UPLOAD ── */
+  #upload { background: var(--light); }
+  .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-top: 64px; }
+  @media(max-width: 768px) { .upload-grid { grid-template-columns: 1fr; } }
+  .upload-form { background: var(--white); border-radius: var(--radius-lg); padding: 40px; border: 1px solid rgba(0,0,0,0.08); }
+  .form-title { font-family: var(--font-display); font-size: 28px; font-weight: 400; margin-bottom: 28px; }
+  .form-group { margin-bottom: 20px; }
+  .form-label { display: block; font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--mid); margin-bottom: 8px; }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; padding: 12px 16px; border: 1px solid rgba(0,0,0,0.12);
+    border-radius: var(--radius); font-family: var(--font-body); font-size: 14px; color: var(--dark);
+    background: var(--white); outline: none; transition: border-color 0.2s;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--gold); }
+  .form-textarea { height: 100px; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .upload-zone {
+    border: 2px dashed rgba(0,0,0,0.15); border-radius: var(--radius);
+    padding: 32px; text-align: center; cursor: pointer; transition: var(--transition);
+  }
+  .upload-zone:hover { border-color: var(--gold); background: var(--gold-pale); }
+  .upload-zone-icon { font-size: 36px; color: var(--gold); margin-bottom: 10px; }
+  .upload-zone p { font-size: 14px; color: var(--mid); }
+  .upload-zone strong { color: var(--dark); }
+  .agreement-box {
+    background: var(--gold-pale); border: 1px solid rgba(201,168,76,0.3);
+    border-radius: var(--radius); padding: 16px 20px; margin-top: 20px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .agreement-box input[type="checkbox"] { margin-top: 2px; accent-color: var(--gold); }
+  .agreement-box p { font-size: 13px; line-height: 1.6; color: var(--mid); }
+  .agreement-box strong { color: var(--dark); }
+  .form-submit {
+    width: 100%; padding: 14px; background: var(--gold); color: var(--dark);
+    border-radius: var(--radius); font-size: 14px; font-weight: 500; letter-spacing: 1px;
+    text-transform: uppercase; transition: var(--transition); margin-top: 20px;
+  }
+  .form-submit:hover { background: var(--gold-light); }
+  .upload-visual { position: relative; }
+  .upload-feature-list { list-style: none; }
+  .upload-feature-list li {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px 0; border-bottom: 1px solid rgba(0,0,0,0.07);
+  }
+  .feat-icon-box {
+    width: 44px; height: 44px; border-radius: 8px; background: var(--gold-pale);
+    display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+  }
+  .feat-text-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .feat-text-desc { font-size: 13px; line-height: 1.65; color: var(--mid); }
+
+  /* ── TRANSLATE ── */
+  #translate-section { background: var(--dark2); color: var(--white); text-align: center; padding: 80px 5vw; }
+  #translate-section .section-title { color: var(--white); }
+  .lang-bubbles { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+  .lang-bubble {
+    padding: 12px 24px; border: 1px solid rgba(201,168,76,0.35); border-radius: 100px;
+    font-size: 14px; color: rgba(255,255,255,0.75); cursor: pointer; transition: var(--transition);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .lang-bubble:hover, .lang-bubble.active { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+  .lang-flag { font-size: 20px; }
+  .translate-demo { max-width: 640px; margin: 40px auto 0; }
+  .translate-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-lg); padding: 28px; text-align: left;
+  }
+  .trans-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .trans-box p { font-size: 13px; color: rgba(255,255,255,0.4); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+  .trans-text { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.85); }
+  #translated-text { color: var(--gold); }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--white); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px; margin-top: 64px; }
+  .testimonial-card {
+    background: var(--light); border-radius: var(--radius-lg); padding: 32px;
+    border: 1px solid rgba(0,0,0,0.06); transition: var(--transition);
+  }
+  .testimonial-card:hover { box-shadow: var(--shadow); }
+  .test-quote { font-family: var(--font-display); font-size: 48px; color: var(--gold); line-height: 1; margin-bottom: 12px; }
+  .test-text { font-size: 15px; line-height: 1.75; color: var(--mid); margin-bottom: 24px; }
+  .test-author { display: flex; align-items: center; gap: 12px; }
+  .test-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 15px; }
+  .test-name { font-weight: 500; font-size: 14px; }
+  .test-location { font-size: 12px; color: var(--mid); }
+  .test-stars { color: var(--gold); font-size: 12px; letter-spacing: 2px; }
+
+  /* ── WHY SUKA ── */
+  #why { background: var(--dark); color: var(--white); }
+  #why .section-title { color: var(--white); }
+  #why .section-sub { color: rgba(255,255,255,0.5); }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2px; margin-top: 64px; }
+  .why-card {
+    padding: 40px 32px; background: var(--dark2); transition: var(--transition); position: relative; overflow: hidden;
+  }
+  .why-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--gold); transform: scaleX(0); transform-origin: left; transition: var(--transition);
+  }
+  .why-card:hover::before { transform: scaleX(1); }
+  .why-card:hover { background: var(--dark3); }
+  .why-icon { font-size: 32px; margin-bottom: 20px; }
+  .why-title { font-family: var(--font-display); font-size: 20px; font-weight: 400; color: var(--white); margin-bottom: 12px; }
+  .why-desc { font-size: 13px; line-height: 1.75; color: rgba(255,255,255,0.45); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080808; color: rgba(255,255,255,0.5); padding: 80px 5vw 40px;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 60px; }
+  @media(max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
+  .footer-brand-desc { font-size: 14px; line-height: 1.75; margin: 16px 0 24px; max-width: 280px; }
+  .footer-social { display: flex; gap: 12px; }
+  .social-btn {
+    width: 36px; height: 36px; border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+    transition: var(--transition); color: rgba(255,255,255,0.5);
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col-title { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 20px; }
+  .footer-col-link { display: block; font-size: 14px; color: rgba(255,255,255,0.55); margin-bottom: 12px; transition: color 0.2s; }
+  .footer-col-link:hover { color: var(--gold); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.07); padding-top: 32px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: gap;
+    font-size: 13px;
+  }
+  .footer-bottom-links { display: flex; gap: 24px; }
+  .footer-bottom-links a { color: rgba(255,255,255,0.35); transition: color 0.2s; }
+  .footer-bottom-links a:hover { color: var(--gold); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    backdrop-filter: blur(6px);
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--white); border-radius: var(--radius-lg); max-width: 520px; width: 100%;
+    padding: 40px; position: relative; transform: translateY(20px); transition: transform 0.3s;
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-close { position: absolute; top: 20px; right: 20px; font-size: 22px; cursor: pointer; color: var(--mid); }
+  .modal-close:hover { color: var(--dark); }
+  .modal-title { font-family: var(--font-display); font-size: 32px; font-weight: 400; margin-bottom: 8px; }
+  .modal-sub { font-size: 14px; color: var(--mid); margin-bottom: 28px; }
+  .tabs { display: flex; gap: 0; margin-bottom: 28px; border: 1px solid rgba(0,0,0,0.1); border-radius: var(--radius); overflow: hidden; }
+  .tab { flex: 1; padding: 10px; font-size: 13px; font-weight: 500; text-align: center; transition: var(--transition); color: var(--mid); }
+  .tab.active { background: var(--gold); color: var(--dark); }
+  .tab:hover:not(.active) { background: var(--light); }
+
+  /* ── MOBILE NAV MENU ── */
+  .mobile-menu {
+    position: fixed; inset: 0; top: 70px; z-index: 900;
+    background: rgba(14,14,14,0.98); backdrop-filter: blur(12px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 32px; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .mobile-menu.open { opacity: 1; pointer-events: all; }
+  .mobile-menu a { font-family: var(--font-display); font-size: 32px; font-weight: 300; color: rgba(255,255,255,0.75); transition: color 0.2s; }
+  .mobile-menu a:hover { color: var(--gold); }
+
+  /* ── AGENT SECTION ── */
+  #agents { background: var(--light); }
+  .agents-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; margin-top: 64px; }
+  .agent-card {
+    background: var(--white); border-radius: var(--radius-lg); padding: 32px 24px; text-align: center;
+    border: 1px solid rgba(0,0,0,0.07); transition: var(--transition);
+  }
+  .agent-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .agent-avatar {
+    width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 24px; font-weight: 400; color: var(--dark);
+  }
+  .agent-name { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .agent-location { font-size: 13px; color: var(--mid); margin-bottom: 12px; }
+  .agent-rating { color: var(--gold); font-size: 13px; margin-bottom: 14px; }
+  .agent-stats { display: flex; justify-content: center; gap: 20px; font-size: 12px; color: var(--mid); }
+  .agent-stat-val { font-weight: 600; color: var(--dark); font-size: 16px; display: block; }
+
+  /* ── VIRTUAL TOUR ── */
+  #virtual-tour { background: var(--white); }
+  .vt-banner {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--accent) 100%);
+    border-radius: var(--radius-lg); padding: 60px; display: flex; align-items: center;
+    justify-content: space-between; gap: 32px; flex-wrap: wrap; margin-top: 64px;
+  }
+  .vt-badge { background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3); border-radius: 100px; padding: 6px 16px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); display: inline-block; margin-bottom: 16px; }
+  .vt-title { font-family: var(--font-display); font-size: 36px; font-weight: 300; color: var(--white); margin-bottom: 12px; }
+  .vt-desc { font-size: 15px; color: rgba(255,255,255,0.55); max-width: 400px; line-height: 1.7; }
+  .vt-btn { background: var(--gold); color: var(--dark); padding: 14px 32px; border-radius: var(--radius); font-size: 14px; font-weight: 500; letter-spacing: 0.8px; white-space: nowrap; transition: var(--transition); display: inline-block; margin-top: 28px; }
+  .vt-btn:hover { background: var(--gold-light); }
+  .vt-screens { display: flex; gap: 12px; flex-shrink: 0; }
+  .vt-screen {
+    width: 120px; height: 200px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.15);
+    overflow: hidden; position: relative; background: var(--dark3);
+  }
+  .vt-screen-inner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; }
+  .vt-screen-icon { font-size: 32px; }
+  .vt-screen-label { font-size: 10px; color: rgba(255,255,255,0.5); text-align: center; letter-spacing: 0.5px; }
+
+  /* ── NEWSLETTER ── */
+  #newsletter { background: var(--gold); }
+  .newsletter-inner { max-width: 600px; margin: 0 auto; text-align: center; }
+  .newsletter-inner .section-title { color: var(--dark); }
+  .nl-sub { font-size: 16px; color: rgba(0,0,0,0.55); margin-bottom: 32px; margin-top: 12px; }
+  .nl-form { display: flex; gap: 8px; background: rgba(0,0,0,0.1); border-radius: var(--radius); padding: 6px; }
+  .nl-form input {
+    flex: 1; background: transparent; border: none; outline: none;
+    font-family: var(--font-body); font-size: 14px; color: var(--dark); padding: 10px 14px;
+  }
+  .nl-form input::placeholder { color: rgba(0,0,0,0.4); }
+  .nl-form button { background: var(--dark); color: var(--gold); padding: 10px 24px; border-radius: 2px; font-size: 13px; font-weight: 500; transition: var(--transition); }
+  .nl-form button:hover { background: var(--dark2); }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 900px) {
+    .nav-links { display: none; }
+    .nav-cta .btn-outline-gold { display: none; }
+    .hamburger { display: flex; }
+  }
+  @media(max-width: 600px) {
+    section { padding: 70px 5vw; }
+    .hero-search-box { flex-direction: column; padding: 12px; }
+    .hero-search-box .search-divider { display: none; }
+    .hero-search-btn { width: 100%; text-align: center; }
+    .hero-stats { gap: 24px; }
+    .steps-grid, .listings-grid { gap: 16px; }
+    .upload-grid { gap: 40px; }
+    .trans-pair { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .vt-banner { padding: 36px 24px; }
+    .vt-screens { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 32px; right: 32px; z-index: 3000;
+    background: var(--dark); color: var(--white); padding: 16px 24px;
+    border-radius: var(--radius); border-left: 4px solid var(--gold);
+    font-size: 14px; max-width: 320px; box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    transform: translateY(100px); opacity: 0; transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast strong { display: block; margin-bottom: 4px; }
+
+  /* ── COOKIE ── */
+  .cookie-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 2000;
+    background: rgba(14,14,14,0.97); backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 16px 5vw; flex-wrap: wrap; font-size: 13px; color: rgba(255,255,255,0.6);
+    transform: translateY(100%); transition: transform 0.4s ease;
+  }
+  .cookie-bar.show { transform: translateY(0); }
+  .cookie-accept { background: var(--gold); color: var(--dark); padding: 9px 20px; border-radius: var(--radius); font-size: 12px; font-weight: 500; }
+  .cookie-accept:hover { background: var(--gold-light); }
+
+  /* SEO invisible heading structure */
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav id="navbar">
+  <a href="#" class="nav-logo" aria-label="SuKa Real Estate Home">
+    <div class="nav-logo-mark">SK</div>
+    <span class="nav-logo-text"><span>SuKa</span> Real Estate</span>
+  </a>
+  <div class="nav-links">
+    <a href="#listings">Buy &amp; Rent</a>
+    <a href="#upload">List Property</a>
+    <a href="#map-section">Explore Map</a>
+    <a href="#agents">Agents</a>
+    <a href="#virtual-tour">Virtual Tour</a>
+  </div>
+  <div class="nav-cta">
+    <button class="nav-lang" onclick="document.getElementById('translate-section').scrollIntoView({behavior:'smooth'})" aria-label="Language selector">
+      🌍 EN
+    </button>
+    <a href="#" class="btn-outline-gold" onclick="openModal('signin')">Sign In</a>
+    <a href="#" class="btn-gold" onclick="openModal('signup')">Get Started</a>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#listings" onclick="toggleMenu()">Buy &amp; Rent</a>
+  <a href="#upload" onclick="toggleMenu()">List Property</a>
+  <a href="#map-section" onclick="toggleMenu()">Explore Map</a>
+  <a href="#agents" onclick="toggleMenu()">Agents</a>
+  <a href="#virtual-tour" onclick="toggleMenu()">Virtual Tour</a>
+  <a href="#" onclick="openModal('signin');toggleMenu()">Sign In</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero" aria-label="Hero - Find your dream property worldwide">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-dot"></span>
+      Trusted Across 4 Continents
+    </div>
+    <h1 class="hero-title">
+      Find Your <em>Perfect</em><br>Property Worldwide
+    </h1>
+    <p class="hero-subtitle">
+      Buy, sell, or rent premium properties across Asia, Africa, the Americas and Europe — with full transparency, global reach, and a trusted agent network.
+    </p>
+    <div class="hero-search-box" role="search">
+      <select aria-label="Listing type">
+        <option value="">Buy or Rent</option>
+        <option>Buy</option>
+        <option>Rent</option>
+        <option>Sell</option>
+      </select>
+      <div class="search-divider" aria-hidden="true"></div>
+      <input type="text" placeholder="City, neighbourhood, or address" aria-label="Search location">
+      <div class="search-divider" aria-hidden="true"></div>
+      <select aria-label="Property type">
+        <option value="">Type</option>
+        <option>Apartment</option>
+        <option>House</option>
+        <option>Villa</option>
+        <option>Land</option>
+        <option>Commercial</option>
+      </select>
+      <button class="hero-search-btn" onclick="document.getElementById('listings').scrollIntoView({behavior:'smooth'})">
+        🔍 Search
+      </button>
+    </div>
+    <div class="hero-stats" role="list">
+      <div class="hero-stat" role="listitem"><div class="hero-stat-num">48K+</div><div class="hero-stat-label">Active Listings</div></div>
+      <div class="hero-stat" role="listitem"><div class="hero-stat-num">120+</div><div class="hero-stat-label">Countries</div></div>
+      <div class="hero-stat" role="listitem"><div class="hero-stat-num">9.1K</div><div class="hero-stat-label">Deals Closed</div></div>
+      <div class="hero-stat" role="listitem"><div class="hero-stat-num">4.9★</div><div class="hero-stat-label">User Rating</div></div>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})" aria-label="Scroll down">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section id="how">
+  <div class="section-tag">How It Works</div>
+  <h2 class="section-title">From Listing to <em style="font-style:italic;font-family:var(--font-display)">Closing</em> in Minutes</h2>
+  <p class="section-sub">SuKa streamlines the entire property journey so you can focus on what matters — finding or selling the perfect space.</p>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num" aria-hidden="true">01</div>
+      <div class="step-icon">📋</div>
+      <h3 class="step-title">Create Your Listing</h3>
+      <p class="step-desc">Upload photos, a 1-minute video walkthrough, and key property details. Listings go live within minutes and appear in global search.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num" aria-hidden="true">02</div>
+      <div class="step-icon">🤝</div>
+      <h3 class="step-title">Sign the Agreement</h3>
+      <p class="step-desc">Digitally sign SuKa's transparent commission agreement — just 10% of the property value on successful completion. No hidden costs.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num" aria-hidden="true">03</div>
+      <div class="step-icon">🌍</div>
+      <h3 class="step-title">Global Exposure</h3>
+      <p class="step-desc">Your listing is shown to qualified buyers and renters across 4 continents, translated into 10+ languages, and indexed for search.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num" aria-hidden="true">04</div>
+      <div class="step-icon">🏆</div>
+      <h3 class="step-title">Close the Deal</h3>
+      <p class="step-desc">Our expert agents guide both parties from offer to contract. Secure payments, verified documents, and legal support are included.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── LISTINGS ── -->
+<section id="listings">
+  <div class="section-tag">Browse Properties</div>
+  <h2 class="section-title">Featured <em style="font-style:italic;font-family:var(--font-display)">Properties</em></h2>
+  <p class="section-sub">Handpicked listings from across the globe — all verified, all with photo & video tours.</p>
+
+  <div class="filter-bar" role="toolbar" aria-label="Property filters">
+    <button class="filter-btn active" onclick="setFilter(this,'all')">All</button>
+    <button class="filter-btn" onclick="setFilter(this,'buy')">For Sale</button>
+    <button class="filter-btn" onclick="setFilter(this,'rent')">For Rent</button>
+    <button class="filter-btn" onclick="setFilter(this,'new')">New</button>
+    <select class="filter-select" aria-label="Region filter" onchange="filterRegion(this.value)">
+      <option value="">All Regions</option>
+      <option>Africa</option>
+      <option>Asia</option>
+      <option>Europe</option>
+      <option>Americas</option>
+    </select>
+    <select class="filter-select" aria-label="Price range">
+      <option>Any Price</option>
+      <option>Under $100K</option>
+      <option>$100K – $500K</option>
+      <option>$500K – $1M</option>
+      <option>$1M+</option>
+    </select>
+  </div>
+
+  <div class="listings-grid" id="listingsGrid">
+    <!-- Dynamically rendered by JS below -->
+  </div>
+  <div style="text-align:center; margin-top:48px;">
+    <button class="btn-gold" style="padding:14px 40px; font-size:14px;" onclick="showToast('Loading more listings...','✨')">
+      Load More Properties
+    </button>
+  </div>
+</section>
+
+<!-- ── MAP ── -->
+<section id="map-section">
+  <div class="section-tag">Global Map</div>
+  <h2 class="section-title" style="color:var(--white)">Explore Properties <em style="font-style:italic;font-family:var(--font-display);color:var(--gold)">Worldwide</em></h2>
+  <p class="section-sub">Use our interactive map to navigate to a specific property and view it in precise geographic context.</p>
+  <div class="map-container">
+    <div id="map" aria-label="Interactive property map"></div>
+    <div class="map-overlay">
+      <h4>Active Listings by Region</h4>
+      <div class="map-region"><span><span class="map-region-dot" style="background:#F59E0B"></span>Africa</span><span style="color:var(--white)">14,280</span></div>
+      <div class="map-region"><span><span class="map-region-dot" style="background:#3B82F6"></span>Asia</span><span style="color:var(--white)">18,540</span></div>
+      <div class="map-region"><span><span class="map-region-dot" style="background:#10B981"></span>Europe</span><span style="color:var(--white)">9,320</span></div>
+      <div class="map-region"><span><span class="map-region-dot" style="background:#EF4444"></span>Americas</span><span style="color:var(--white)">6,850</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── VIRTUAL TOUR ── -->
+<section id="virtual-tour">
+  <div class="section-tag">Innovation</div>
+  <h2 class="section-title">Immersive <em style="font-style:italic;font-family:var(--font-display)">Virtual Tours</em></h2>
+  <p class="section-sub">Experience properties as if you were there — 360° walkthroughs, room-by-room video, floor plans, and augmented reality previews.</p>
+  <div class="vt-banner">
+    <div>
+      <div class="vt-badge">New Feature</div>
+      <h3 class="vt-title">Tour Any Home From Anywhere</h3>
+      <p class="vt-desc">Our 360° virtual reality tours let buyers in Tokyo explore a villa in Lagos — in real time, with an agent guiding the walkthrough live.</p>
+      <a href="#" class="vt-btn" onclick="showToast('Virtual tour launching...','🥽'); return false;">Launch Virtual Tour</a>
+    </div>
+    <div class="vt-screens">
+      <div class="vt-screen">
+        <div class="vt-screen-inner">
+          <div class="vt-screen-icon">🏠</div>
+          <div class="vt-screen-label">Living Room 360°</div>
+        </div>
+      </div>
+      <div class="vt-screen" style="margin-top:24px;">
+        <div class="vt-screen-inner">
+          <div class="vt-screen-icon">🗺️</div>
+          <div class="vt-screen-label">Floor Plan View</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LIST YOUR PROPERTY ── -->
+<section id="upload">
+  <div class="section-tag">Sell or Rent</div>
+  <h2 class="section-title">List Your <em style="font-style:italic;font-family:var(--font-display)">Property</em></h2>
+  <p class="section-sub">Upload your listing in under 5 minutes. Reach buyers and renters worldwide with photos, video, and a simple 10% success agreement.</p>
+
+  <div class="upload-grid">
+    <div class="upload-form">
+      <h3 class="form-title">Property Listing Form</h3>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" role="tab" onclick="setTab(this)" aria-selected="true">For Sale</button>
+        <button class="tab" role="tab" onclick="setTab(this)">For Rent</button>
+        <button class="tab" role="tab" onclick="setTab(this)">Lease</button>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="prop-title-input">Property Title</label>
+          <input class="form-input" id="prop-title-input" type="text" placeholder="e.g. Luxury 3BR Apartment">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="prop-type">Property Type</label>
+          <select class="form-select" id="prop-type">
+            <option>Apartment</option>
+            <option>House</option>
+            <option>Villa</option>
+            <option>Land</option>
+            <option>Commercial</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="prop-price">Asking Price (USD)</label>
+          <input class="form-input" id="prop-price" type="number" placeholder="0.00">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="prop-country">Country</label>
+          <select class="form-select" id="prop-country">
+            <option>Nigeria</option><option>Kenya</option><option>Japan</option>
+            <option>China</option><option>United Kingdom</option><option>USA</option>
+            <option>Germany</option><option>Brazil</option><option>India</option><option>UAE</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="prop-address">Full Address</label>
+        <input class="form-input" id="prop-address" type="text" placeholder="Street, City, State/Province">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="prop-beds">Bedrooms</label>
+          <select class="form-select" id="prop-beds">
+            <option>Studio</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="prop-baths">Bathrooms</label>
+          <select class="form-select" id="prop-baths">
+            <option>1</option><option>2</option><option>3</option><option>4+</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="prop-desc">Description</label>
+        <textarea class="form-textarea" id="prop-desc" placeholder="Describe your property — features, location highlights, nearby amenities..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Photos (max 20)</label>
+        <div class="upload-zone" onclick="showToast('Photo upload ready','📸')" role="button" tabindex="0" aria-label="Upload photos">
+          <div class="upload-zone-icon">📸</div>
+          <p><strong>Click to upload</strong> or drag &amp; drop</p>
+          <p style="font-size:12px; margin-top:4px;">PNG, JPG up to 10MB each</p>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Video Tour (max 1 min)</label>
+        <div class="upload-zone" onclick="showToast('Video upload ready','🎬')" role="button" tabindex="0" aria-label="Upload video">
+          <div class="upload-zone-icon">🎬</div>
+          <p><strong>Upload video</strong> walkthrough</p>
+          <p style="font-size:12px; margin-top:4px;">MP4, MOV – max 60 seconds</p>
+        </div>
+      </div>
+
+      <div class="agreement-box">
+        <input type="checkbox" id="agree-check" aria-label="I agree to SuKa commission agreement">
+        <p><strong>Commission Agreement:</strong> I agree that SuKa Real Estate will receive <strong>10% of the final transaction value</strong> upon successful sale or rental completion. No upfront costs — you only pay when you succeed.</p>
+      </div>
+
+      <button class="form-submit" onclick="submitListing()">Submit My Listing →</button>
+    </div>
+
+    <div class="upload-visual">
+      <ul class="upload-feature-list">
+        <li>
+          <div class="feat-icon-box">🌐</div>
+          <div>
+            <div class="feat-text-title">Global Reach</div>
+            <div class="feat-text-desc">Your property appears in search results across Asia, Africa, Europe and the Americas, translated into 10+ languages.</div>
+          </div>
+        </li>
+        <li>
+          <div class="feat-icon-box">📊</div>
+          <div>
+            <div class="feat-text-title">Real-Time Analytics</div>
+            <div class="feat-text-desc">Track views, enquiries, and saved counts. Know exactly how your listing is performing and adjust your pricing or photos.</div>
+          </div>
+        </li>
+        <li>
+          <div class="feat-icon-box">🤝</div>
+          <div>
+            <div class="feat-text-title">Dedicated Agent Support</div>
+            <div class="feat-text-desc">A local SuKa agent handles viewings, negotiations, and paperwork on your behalf. We work in your timezone.</div>
+          </div>
+        </li>
+        <li>
+          <div class="feat-icon-box">🔒</div>
+          <div>
+            <div class="feat-text-title">Secure Transactions</div>
+            <div class="feat-text-desc">All payments flow through SuKa's escrow system. Funds are only released to you upon completion — never before.</div>
+          </div>
+        </li>
+        <li>
+          <div class="feat-icon-box">📝</div>
+          <div>
+            <div class="feat-text-title">Legal Document Handling</div>
+            <div class="feat-text-desc">Digital contracts, title verification, and cross-border legal support so your deal closes cleanly in any country.</div>
+          </div>
+        </li>
+        <li>
+          <div class="feat-icon-box">💰</div>
+          <div>
+            <div class="feat-text-title">10% Only on Success</div>
+            <div class="feat-text-desc">No listing fees, no monthly costs. SuKa's commission is 10% of transaction value — and you only pay once you succeed.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRANSLATION ── -->
+<section id="translate-section">
+  <div class="section-tag">Global Language Support</div>
+  <h2 class="section-title" style="color:var(--white)">Available in <em style="font-style:italic;font-family:var(--font-display);color:var(--gold)">Your Language</em></h2>
+  <p class="section-sub" style="color:rgba(255,255,255,0.5);margin:0 auto;">SuKa serves buyers and sellers across all continents in their native language — from English to Hausa, Japanese to Mandarin and beyond.</p>
+
+  <div class="lang-bubbles" role="group" aria-label="Language selector">
+    <button class="lang-bubble active" onclick="translateDemo(this,'en')"><span class="lang-flag">🇬🇧</span> English</button>
+    <button class="lang-bubble" onclick="translateDemo(this,'ja')"><span class="lang-flag">🇯🇵</span> Japanese</button>
+    <button class="lang-bubble" onclick="translateDemo(this,'zh')"><span class="lang-flag">🇨🇳</span> Chinese</button>
+    <button class="lang-bubble" onclick="translateDemo(this,'ha')"><span class="lang-flag">🇳🇬</span> Hausa</button>
+    <button class="lang-bubble" onclick="translateDemo(this,'fr')"><span class="lang-flag">🇫🇷</span> French</button>
+    <button class="lang-bubble" onclick="translateDemo(this,'ar')"><span class="lang-flag">🇸🇦</span> Arabic</button>
+    <button class="lang-bubble" onclick="translateDemo(this,'pt')"><span class="lang-flag">🇧🇷</span> Portuguese</button>
+    <button class="lang-bubble" onclick="translateDemo(this,'sw')"><span class="lang-flag">🇹🇿</span> Swahili</button>
+  </div>
+
+  <div class="translate-demo">
+    <div class="translate-card">
+      <div class="trans-pair">
+        <div class="trans-box">
+          <p>English</p>
+          <div class="trans-text">"Luxury 3-bedroom apartment with ocean view. Available for immediate sale. Prime location in Lagos."</div>
+        </div>
+        <div class="trans-box">
+          <p id="trans-lang-label">Translation</p>
+          <div class="trans-text" id="translated-text">Select a language above to see the translation.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── AGENTS ── -->
+<section id="agents">
+  <div class="section-tag">Our Team</div>
+  <h2 class="section-title">Top <em style="font-style:italic;font-family:var(--font-display)">Agents</em> Worldwide</h2>
+  <p class="section-sub">Verified local experts in every region — ready to guide buyers and sellers through every step of the process.</p>
+
+  <div class="agents-grid" id="agentsGrid">
+    <!-- Rendered by JS -->
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <div class="section-tag">Success Stories</div>
+  <h2 class="section-title">Clients Across the <em style="font-style:italic;font-family:var(--font-display)">Globe</em></h2>
+  <p class="section-sub">Real stories from real people who bought, sold, and rented through SuKa.</p>
+
+  <div class="testimonials-grid" id="testimonialsGrid">
+    <!-- Rendered by JS -->
+  </div>
+</section>
+
+<!-- ── WHY SUKA ── -->
+<section id="why">
+  <div class="section-tag">Our Advantage</div>
+  <h2 class="section-title">Why <em style="font-style:italic;font-family:var(--font-display);color:var(--gold)">SuKa?</em></h2>
+  <p class="section-sub">We combine global technology with local expertise to deliver an unmatched property experience.</p>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🌏</div>
+      <div class="why-title">Truly Global</div>
+      <div class="why-desc">Listings visible in 120+ countries, translated in real-time, with local agent support on every continent.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🎥</div>
+      <div class="why-title">Video-First Listings</div>
+      <div class="why-desc">Every property features a 60-second video tour. Buyers know exactly what they're viewing before they enquire.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔐</div>
+      <div class="why-title">Escrow Security</div>
+      <div class="why-desc">Payments held in escrow until completion. Zero risk of fraud for buyers, zero risk of non-payment for sellers.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📱</div>
+      <div class="why-title">Mobile-First</div>
+      <div class="why-desc">Full functionality on any device — phone, tablet, or desktop. List, search, and communicate on the go.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🤖</div>
+      <div class="why-title">AI Matching</div>
+      <div class="why-desc">Smart recommendations learn your preferences and surface the most relevant listings first — every time.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📈</div>
+      <div class="why-title">Market Intelligence</div>
+      <div class="why-desc">Live price data, neighbourhood trends, and investment analysis help you make the most informed decision.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ── -->
+<section id="newsletter">
+  <div class="newsletter-inner">
+    <div class="section-tag" style="color:rgba(0,0,0,0.5)">Stay Informed</div>
+    <h2 class="section-title">Get the Best Listings First</h2>
+    <p class="nl-sub">New properties, price drops, and market insights delivered to your inbox. Join 80,000+ subscribers.</p>
+    <div class="nl-form" role="form" aria-label="Newsletter signup">
+      <input type="email" placeholder="Your email address" aria-label="Email address">
+      <button onclick="showToast('Subscribed!','📬')">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+        <div class="nav-logo-mark" style="width:32px;height:32px;font-size:16px;">SK</div>
+        <span style="font-family:var(--font-display);font-size:20px;font-weight:300;color:var(--white);letter-spacing:2px;"><span style="color:var(--gold);font-weight:600;">SuKa</span> Real Estate</span>
+      </div>
+      <p class="footer-brand-desc">The world's most trusted cross-continent property platform. Connecting buyers, sellers, and renters since 2021.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+        <a href="#" class="social-btn" aria-label="Twitter/X">🐦</a>
+        <a href="#" class="social-btn" aria-label="LinkedIn">💼</a>
+        <a href="#" class="social-btn" aria-label="YouTube">▶️</a>
+        <a href="#" class="social-btn" aria-label="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <a href="#" class="footer-col-link">About Us</a>
+      <a href="#" class="footer-col-link">Careers</a>
+      <a href="#" class="footer-col-link">Press & Media</a>
+      <a href="#" class="footer-col-link">Investor Relations</a>
+      <a href="#" class="footer-col-link">Blog</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Platform</div>
+      <a href="#listings" class="footer-col-link">Browse Listings</a>
+      <a href="#upload" class="footer-col-link">List a Property</a>
+      <a href="#agents" class="footer-col-link">Find an Agent</a>
+      <a href="#virtual-tour" class="footer-col-link">Virtual Tours</a>
+      <a href="#" class="footer-col-link">Market Data</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Support</div>
+      <a href="#" class="footer-col-link">Help Centre</a>
+      <a href="#" class="footer-col-link">Contact Us</a>
+      <a href="#" class="footer-col-link">Safety Guide</a>
+      <a href="#" class="footer-col-link">Legal & Terms</a>
+      <a href="#" class="footer-col-link">Privacy Policy</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 SuKa Real Estate Ltd. All rights reserved.</span>
+    <div class="footer-bottom-links">
+      <a href="#">Terms</a>
+      <a href="#">Privacy</a>
+      <a href="#">Cookies</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ── MODALS ── -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    <h3 class="modal-title" id="modalTitle">Welcome Back</h3>
+    <p class="modal-sub" id="modalSub">Sign in to access your listings and saved properties.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab active" role="tab" onclick="setModalTab(this,'signin')">Sign In</button>
+      <button class="tab" role="tab" onclick="setModalTab(this,'signup')">Create Account</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="modal-email">Email</label>
+      <input class="form-input" id="modal-email" type="email" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="modal-pass">Password</label>
+      <input class="form-input" id="modal-pass" type="password" placeholder="••••••••">
+    </div>
+    <div id="signupExtra" style="display:none">
+      <div class="form-group">
+        <label class="form-label" for="modal-name">Full Name</label>
+        <input class="form-input" id="modal-name" type="text" placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="modal-country">Country</label>
+        <select class="form-select" id="modal-country">
+          <option>Nigeria</option><option>Kenya</option><option>Japan</option><option>China</option>
+          <option>United Kingdom</option><option>USA</option><option>Germany</option><option>Brazil</option>
+        </select>
+      </div>
+    </div>
+    <button class="form-submit" id="authBtn" onclick="handleAuth()">Sign In</button>
+    <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--mid);">
+      Forgot password? <a href="#" style="color:var(--gold);">Reset here</a>
+    </p>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast" role="alert" aria-live="polite">
+  <strong id="toast-title"></strong>
+  <span id="toast-msg"></span>
+</div>
+
+<!-- ── COOKIE BAR ── -->
+<div class="cookie-bar" id="cookieBar" role="region" aria-label="Cookie consent">
+  <span>🍪 We use cookies to enhance your browsing experience, analyse traffic, and show relevant properties. <a href="#" style="color:var(--gold-light);">Learn more</a></span>
+  <button class="cookie-accept" onclick="acceptCookies()">Accept All</button>
+</div>
+
+<!-- LEAFLET MAP -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+// ── DATA ──
+const properties = [
+  { id:1, title:'Penthouse Suite', location:'Lagos, Nigeria', region:'Africa', type:'buy', price:'$485,000', period:'', beds:3, baths:2, sqm:210, emoji:'🏙️', badge:'sell', badgeLabel:'For Sale', video:true, new:false },
+  { id:2, title:'Garden Studio Apartment', location:'Nairobi, Kenya', region:'Africa', type:'rent', price:'$1,200', period:'/mo', beds:1, baths:1, sqm:55, emoji:'🌿', badge:'rent', badgeLabel:'For Rent', video:false, new:true },
+  { id:3, title:'Riverside Villa', location:'Tokyo, Japan', region:'Asia', type:'buy', price:'$1,240,000', period:'', beds:5, baths:4, sqm:420, emoji:'⛩️', badge:'sell', badgeLabel:'For Sale', video:true, new:false },
+  { id:4, title:'Modern Loft', location:'Shanghai, China', region:'Asia', type:'rent', price:'$2,800', period:'/mo', beds:2, baths:2, sqm:95, emoji:'🏢', badge:'rent', badgeLabel:'For Rent', video:true, new:true },
+  { id:5, title:'Heritage Townhouse', location:'London, UK', region:'Europe', type:'buy', price:'£895,000', period:'', beds:4, baths:3, sqm:280, emoji:'🏘️', badge:'sell', badgeLabel:'For Sale', video:false, new:false },
+  { id:6, title:'Beach Condo', location:'Miami, USA', region:'Americas', type:'rent', price:'$3,500', period:'/mo', beds:2, baths:2, sqm:110, emoji:'🏖️', badge:'rent', badgeLabel:'For Rent', video:true, new:true },
+  { id:7, title:'Mountain Retreat', location:'Medellín, Colombia', region:'Americas', type:'buy', price:'$215,000', period:'', beds:3, baths:2, sqm:160, emoji:'⛰️', badge:'sell', badgeLabel:'For Sale', video:false, new:false },
+  { id:8, title:'Desert Oasis Villa', location:'Dubai, UAE', region:'Asia', type:'buy', price:'$2,100,000', period:'', beds:6, baths:5, sqm:680, emoji:'🏜️', badge:'sell', badgeLabel:'For Sale', video:true, new:true },
+  { id:9, title:'Chic Parisian Flat', location:'Paris, France', region:'Europe', type:'rent', price:'€2,100', period:'/mo', beds:1, baths:1, sqm:70, emoji:'🗼', badge:'rent', badgeLabel:'For Rent', video:false, new:false },
+];
+
+const agents = [
+  { name:'Amara Diallo', location:'Lagos, Nigeria', rating:'★★★★★', listings:42, deals:28, color:'#C9A84C', init:'AD' },
+  { name:'Yuki Tanaka', location:'Tokyo, Japan', rating:'★★★★★', listings:35, deals:31, color:'#3B82F6', init:'YT' },
+  { name:'Chen Wei', location:'Shanghai, China', rating:'★★★★☆', listings:58, deals:44, color:'#EF4444', init:'CW' },
+  { name:'Sophia Müller', location:'Berlin, Germany', rating:'★★★★★', listings:29, deals:22, color:'#10B981', init:'SM' },
+  { name:'Carlos Reyes', location:'Miami, USA', rating:'★★★★☆', listings:51, deals:39, color:'#8B5CF6', init:'CR' },
+  { name:'Fatima Al-Rashid', location:'Dubai, UAE', rating:'★★★★★', listings:67, deals:55, color:'#F59E0B', init:'FA' },
+];
+
+const testimonials = [
+  { quote:'SuKa made selling my Lagos apartment effortless. The platform reached buyers from Europe I never would have found on my own.', name:'Emmanuel Okwu', location:'Lagos, Nigeria', avatar:'EO', color:'#C9A84C' },
+  { quote:'I rented my Tokyo flat in 3 days. The video feature let overseas tenants decide instantly — no wasted viewings.', name:'Hana Suzuki', location:'Tokyo, Japan', avatar:'HS', color:'#3B82F6' },
+  { quote:'As a buyer in London looking at African markets, SuKa gave me the confidence and legal support to invest overseas.', name:'James Whitfield', location:'London, UK', avatar:'JW', color:'#10B981' },
+  { quote:'The translation feature was game-changing. Our Hausa-speaking clients could navigate the site without any barriers.', name:'Aisha Musa', location:'Abuja, Nigeria', avatar:'AM', color:'#EF4444' },
+  { quote:'Found our dream villa in Medellín from São Paulo. The virtual tour saved us a 3-hour flight just to check it out.', name:'Bruno Santos', location:'São Paulo, Brazil', avatar:'BS', color:'#8B5CF6' },
+  { quote:'Professional, fast, and genuinely global. SuKa handled our Dubai investment from offer to keys in under 6 weeks.', name:'Sarah Al-Mahmoud', location:'Dubai, UAE', avatar:'SA', color:'#F59E0B' },
+];
+
+const translations = {
+  en: { label:'English', text:'"Luxury 3-bedroom apartment with ocean view. Available for immediate sale. Prime location in Lagos."' },
+  ja: { label:'Japanese', text:'"ラグゴスの一等地にある、海の見える豪華な3ベッドルームのアパートメント。即売可能です。"' },
+  zh: { label:'Chinese (Mandarin)', text:'"拉各斯黄金地段奢华三居室海景公寓，可立即出售，价格优惠。"' },
+  ha: { label:'Hausa', text:'"Gida mai daki uku mai kyan gani da teku. Yana samuwa don siyarwa yanzu. Wurin zamanin Lagos."' },
+  fr: { label:'French', text:'"Appartement de luxe 3 chambres avec vue sur l\'océan. Disponible à la vente immédiate. Emplacement de premier ordre à Lagos."' },
+  ar: { label:'Arabic', text:'"شقة فاخرة من 3 غرف نوم مطلة على المحيط. متاحة للبيع الفوري. موقع متميز في لاغوس."' },
+  pt: { label:'Portuguese', text:'"Apartamento de luxo com 3 quartos e vista para o oceano. Disponível para venda imediata. Localização privilegiada em Lagos."' },
+  sw: { label:'Swahili', text:'"Nyumba ya kifahari yenye vyumba 3 vya kulala na mandhari ya bahari. Inapatikana kwa uuzaji wa haraka. Eneo bora Lagos."' },
+};
+
+// ── RENDER LISTINGS ──
+function renderListings(filter) {
+  const grid = document.getElementById('listingsGrid');
+  let data = properties;
+  if(filter && filter !== 'all') {
+    if(filter === 'new') data = data.filter(p => p.new);
+    else data = data.filter(p => p.type === filter);
+  }
+  grid.innerHTML = data.map(p => `
+    <article class="property-card" onclick="showToast('Loading ${p.title}...','🏠')" aria-label="${p.title} - ${p.location}">
+      <div class="prop-img">
+        <div class="prop-img-bg" style="background:linear-gradient(135deg,${cardGrad(p.id)} 0%,${cardGrad2(p.id)} 100%);display:flex;align-items:center;justify-content:center;font-size:80px;">
+          ${p.emoji}
+        </div>
+        <span class="prop-badge badge-${p.badge}" role="status">${p.badgeLabel}</span>
+        <button class="prop-save" onclick="event.stopPropagation();this.textContent=this.textContent==='♡'?'♥':'♡'" aria-label="Save property">♡</button>
+        ${p.video ? '<div class="prop-video-tag" aria-label="Video available">▶ Video</div>' : ''}
+        ${p.new ? '<span style="position:absolute;bottom:14px;left:14px;background:#2563EB;color:white;padding:4px 10px;border-radius:100px;font-size:11px;font-weight:500;">New</span>' : ''}
+      </div>
+      <div class="prop-info">
+        <div class="prop-price">${p.price} <span>${p.period}</span></div>
+        <div class="prop-title">${p.title}</div>
+        <div class="prop-location">📍 ${p.location}</div>
+        <div class="prop-features">
+          <div class="prop-feat"><span class="prop-feat-icon">🛏</span>${p.beds} Bed${p.beds>1?'s':''}</div>
+          <div class="prop-feat"><span class="prop-feat-icon">🚿</span>${p.baths} Bath${p.baths>1?'s':''}</div>
+          <div class="prop-feat"><span class="prop-feat-icon">📐</span>${p.sqm} m²</div>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function cardGrad(id) {
+  const grads = ['#1a2a3a','#1a2a1a','#2a1a1a','#1a1a2a','#2a2a1a','#1a2a2a','#2a1a2a','#1a3a2a','#2a1a3a'];
+  return grads[(id-1) % grads.length];
+}
+function cardGrad2(id) {
+  const grads = ['#0e1e2e','#0e1e0e','#1e0e0e','#0e0e1e','#1e1e0e','#0e1e1e','#1e0e1e','#0e2e1e','#1e0e2e'];
+  return grads[(id-1) % grads.length];
+}
+
+// ── RENDER AGENTS ──
+function renderAgents() {
+  document.getElementById('agentsGrid').innerHTML = agents.map(a => `
+    <div class="agent-card" role="article">
+      <div class="agent-avatar" style="background:${a.color}22;color:${a.color};">${a.init}</div>
+      <div class="agent-name">${a.name}</div>
+      <div class="agent-location">📍 ${a.location}</div>
+      <div class="agent-rating">${a.rating}</div>
+      <div class="agent-stats">
+        <div><span class="agent-stat-val">${a.listings}</span>Listings</div>
+        <div><span class="agent-stat-val">${a.deals}</span>Deals</div>
+      </div>
+      <button class="btn-gold" style="margin-top:18px;width:100%;padding:9px;font-size:12px;" onclick="showToast('Contacting ${a.name}...','📞')">
+        Contact Agent
+      </button>
+    </div>
+  `).join('');
+}
+
+// ── RENDER TESTIMONIALS ──
+function renderTestimonials() {
+  document.getElementById('testimonialsGrid').innerHTML = testimonials.map(t => `
+    <div class="testimonial-card" role="article">
+      <div class="test-quote" aria-hidden="true">"</div>
+      <p class="test-text">${t.quote}</p>
+      <div class="test-author">
+        <div class="test-avatar" style="background:${t.color}22;color:${t.color};">${t.avatar}</div>
+        <div>
+          <div class="test-name">${t.name}</div>
+          <div class="test-location">📍 ${t.location}</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── MAP ──
+function initMap() {
+  const map = L.map('map', { center:[20, 20], zoom:2, zoomControl:true });
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    attribution:'&copy; <a href="https://carto.com/">CARTO</a>',
+    subdomains:'abcd', maxZoom:19
+  }).addTo(map);
+
+  const markers = [
+    { lat:6.5244, lng:3.3792, label:'Lagos, Nigeria – 14,280 listings', color:'#F59E0B' },
+    { lat:35.6762, lng:139.6503, label:'Tokyo, Japan – 8,420 listings', color:'#3B82F6' },
+    { lat:51.5074, lng:-0.1278, label:'London, UK – 5,640 listings', color:'#10B981' },
+    { lat:25.2048, lng:55.2708, label:'Dubai, UAE – 7,200 listings', color:'#8B5CF6' },
+    { lat:25.6953, lng:-80.3018, label:'Miami, USA – 3,810 listings', color:'#EF4444' },
+    { lat:-1.2921, lng:36.8219, label:'Nairobi, Kenya – 2,900 listings', color:'#F59E0B' },
+    { lat:31.2304, lng:121.4737, label:'Shanghai, China – 9,120 listings', color:'#3B82F6' },
+    { lat:48.8566, lng:2.3522, label:'Paris, France – 4,380 listings', color:'#10B981' },
+    { lat:-23.5505, lng:-46.6333, label:'São Paulo, Brazil – 2,600 listings', color:'#EF4444' },
+    { lat:-26.2041, lng:28.0473, label:'Johannesburg, SA – 3,200 listings', color:'#F59E0B' },
+  ];
+
+  markers.forEach(m => {
+    const icon = L.divIcon({
+      html:`<div style="width:14px;height:14px;border-radius:50%;background:${m.color};border:2px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.5)"></div>`,
+      className:'', iconSize:[14,14], iconAnchor:[7,7]
+    });
+    L.marker([m.lat, m.lng], {icon}).addTo(map).bindPopup(`<b style="font-size:13px;">${m.label}</b>`);
+  });
+}
+
+// ── FILTER ──
+function setFilter(btn, type) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderListings(type);
+}
+function filterRegion(region) {
+  const grid = document.getElementById('listingsGrid');
+  let data = region ? properties.filter(p => p.region === region) : properties;
+  const activeFilter = document.querySelector('.filter-btn.active');
+  const filterType = activeFilter ? activeFilter.getAttribute('onclick').match(/setFilter\(this,'(\w+)'\)/)?.[1] : 'all';
+  if(filterType && filterType !== 'all') {
+    if(filterType === 'new') data = data.filter(p => p.new);
+    else data = data.filter(p => p.type === filterType);
+  }
+  renderListings(filterType);
+}
+
+// ── TRANSLATION ──
+function translateDemo(btn, lang) {
+  document.querySelectorAll('.lang-bubble').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const t = translations[lang];
+  document.getElementById('trans-lang-label').textContent = t.label;
+  document.getElementById('translated-text').textContent = t.text;
+}
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ── HAMBURGER ──
+function toggleMenu() {
+  const m = document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+}
+
+// ── MODAL ──
+function openModal(type) {
+  const overlay = document.getElementById('authModal');
+  overlay.classList.add('open');
+  if(type === 'signup') {
+    document.getElementById('modalTitle').textContent = 'Join SuKa';
+    document.getElementById('modalSub').textContent = 'Create your account to list and save properties worldwide.';
+    document.getElementById('signupExtra').style.display = 'block';
+    document.getElementById('authBtn').textContent = 'Create Account';
+  } else {
+    document.getElementById('modalTitle').textContent = 'Welcome Back';
+    document.getElementById('modalSub').textContent = 'Sign in to access your listings and saved properties.';
+    document.getElementById('signupExtra').style.display = 'none';
+    document.getElementById('authBtn').textContent = 'Sign In';
+  }
+  return false;
+}
+function closeModal() {
+  document.getElementById('authModal').classList.remove('open');
+}
+document.getElementById('authModal').addEventListener('click', function(e) {
+  if(e.target === this) closeModal();
+});
+function handleAuth() {
+  closeModal();
+  showToast('Welcome to SuKa! 🏠', 'You are now signed in.');
+}
+function setModalTab(btn, type) {
+  btn.closest('.tabs').querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  openModal(type);
+}
+
+// ── FORM TABS ──
+function setTab(btn) {
+  btn.closest('.tabs').querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ── TOAST ──
+let toastTimeout;
+function showToast(title, msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-title').textContent = title;
+  document.getElementById('toast-msg').textContent = typeof msg === 'string' && msg.length > 2 ? msg : '';
+  t.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ── LISTING SUBMIT ──
+function submitListing() {
+  const check = document.getElementById('agree-check');
+  if(!check.checked) { showToast('Please accept the commission agreement', '⚠️'); return; }
+  showToast('Listing submitted successfully!', '🎉 Our team will review within 24h');
+}
+
+// ── COOKIE ──
+setTimeout(() => { document.getElementById('cookieBar').classList.add('show'); }, 2500);
+function acceptCookies() {
+  document.getElementById('cookieBar').classList.remove('show');
+  showToast('Preferences saved', '🍪');
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  renderListings('all');
+  renderAgents();
+  renderTestimonials();
+  initMap();
+});
+</script>
+</body>
+</html>
